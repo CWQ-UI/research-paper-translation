@@ -1,0 +1,21 @@
+# 术语表字段说明（对应 result.glossary）
+# 脚本 scripts/solve.py 自动抽取并内置部分高置信度译名；其余由调用方在 fill.json 中回填 rendering。
+# 规则：同一概念全篇只用同一个 rendering；改译名必须回改全文并记入 changes。
+#
+# glossary 每项字段：
+#   term      源术语（基本形）
+#   rendering 全篇唯一译名（空字符串 = 未定稿）
+#   count     源文出现次数
+#   locked    是否已定稿（rendering 非空即 true）
+#   locator   首次出现定位（line / paragraph / offset）
+#
+# 示意（非正式案例答案）：
+# - term: "binding free energy"
+#   rendering: "结合自由能"
+#   count: 1
+#   locked: true
+#   locator: {line: 2, offset: 14}
+#
+# 高置信度内置译名示例（solve.py 自动定稿，调用方可复核覆盖）：
+#   retrieval -> 检索；retrieval quality -> 检索质量；coefficient -> 系数；
+#   model -> 模型；dataset -> 数据集；accuracy -> 准确率；equation -> 方程

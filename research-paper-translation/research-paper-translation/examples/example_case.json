@@ -1,0 +1,10 @@
+{
+  "_note": "示意输入示例（interface example），非正式测试案例，亦非评分白板。用于说明本 Skill 期望的 case.json 结构与 output_contract。",
+  "case_id": "EXAMPLE-NOT-A-FORMAL-CASE",
+  "output_contract": {
+    "glossary": [],
+    "segments": [],
+    "translated_segments": [],
+    "source_text": ""
+  }
+}
