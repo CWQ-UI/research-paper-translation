@@ -1,0 +1,43 @@
+# research-paper-translation 资源与入口声明（自文档，非平台运行时配置）
+# 本 Skill 的入口与依赖；评测环境运行时的工具清单由平台在 /app 侧的 environment/resources.yaml 提供。
+
+entry_point:
+  path: run.py
+  language: python
+  runtime: ">=3.8"
+  command: "python run.py --input /input --output /app/output --work /app/work"
+  note: "纯标准库，无第三方依赖，无网络访问。"
+
+skill:
+  path: SKILL.md
+  format: "YAML frontmatter + Markdown body"
+
+inputs:
+  - path: /input/case.json
+    required: true
+    description: case_id 与 output_contract（glossary/segments/translated_segments/source_text）
+  - path: /input/task.md
+    required: false
+    description: 题面任务书（语种、范围、体裁、格式）
+  - path: /input/
+    required: true
+    description: 源材料（PDF/DOCX/HTML/Markdown/TXT/TeX），目录内任一可读文本文件
+
+outputs:
+  - path: /app/output/result.json
+    required: true
+    description: 顶层八键 case_id/status/result/evidence/sources/uncertainty/changes/notes
+  - path: /app/output/translation.md
+    required: false
+    description: 人读逐段双语对照
+  - path: /app/output/execution/results/result.json
+    required: false
+    description: 同一 result.json 的另一约定位置
+
+working_directory: /app/work
+
+determinism:
+  seeds: none
+  network: false
+  clock: false
+  note: 输出仅取决于输入文件；重复运行仅耗时字段变化。
